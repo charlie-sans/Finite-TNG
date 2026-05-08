@@ -1,15 +1,22 @@
 [
     {
-        "title": "ObjectIR: Language Specification and Implementation",
+        "title": "FInite's Tech Talk Tuesday number 2!",
         "authors": ["Charlie-san"],
         "year": 2026,
-        "link": "/Docs/ObjectIRV1.pdf"
+        "link": "/Docs/Finite_TechTalk2.pdf"
     },
     {
         "title": "FInite's Tech Talk Tuesday!",
         "authors": ["Charlie-san"],
         "year": 2026,
         "link": "/Docs/FIniteRnd1.pdf"
+    },
+    
+    {
+        "title": "ObjectIR: Language Specification and Implementation",
+        "authors": ["Charlie-san"],
+        "year": 2026,
+        "link": "/Docs/ObjectIRV1.pdf"
     },
     {
         "title": "ObjectIR Version 2: The Expanse Update",
