@@ -59,10 +59,9 @@ form button:hover {
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #ece9d8;
+    background: #382d35;
     color: #333;
     min-height: 100vh;
-    background-image: linear-gradient(to bottom, #f1f1f1 0%, #e5e5e5 100%);
     background-attachment: fixed;
 }
 

@@ -5,7 +5,7 @@ import GlassSurface from '../components/Templates/GlassSurface';
 import LetterGlitch from '../components/Templates/LetterGlitch';
 import "../assets/index.css"
 const CValue = "2024-2026 © Finite Research Group";
-const optimised = true;
+const optimised = false; // why do we have this?
 ---
 
 <style>
@@ -31,7 +31,7 @@ const optimised = true;
 <body style="margin:0; padding:0; min-height:100vh; position:relative; overflow-x:hidden;">
     
     <div class="bg-glitch-container">
-        <LetterGlitch className="bg-glitch-effect" client:load />
+        <!-- <LetterGlitch className="bg-glitch-effect" client:load /> -->
     </div>
     
     {!optimised && (

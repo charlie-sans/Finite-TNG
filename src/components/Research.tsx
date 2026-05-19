@@ -1,15 +1,18 @@
 import React, { useEffect, useState } from "react";
+import ReactMarkdown from 'react-markdown';
 
 export const ResearchHighlight = () => {
+    const [content, setContent] = useState("");
+    useEffect(() => {
+        fetch('/Content/Markdown/currentFocus.md')
+            .then(res => res.text())
+            .then(text => setContent(text));
+    }, []);
     return (
-        <>
-            <h3>Current Focus: Object Orented IR Runtime</h3>
-            <p>Currently At finite, we are developing an Object Oriented Intermediate Representation (IR) Runtime to allow developers to write programs in multiple language environments and have them run seamlessly.</p>
-            <a href="#" className="btn btn-primary" style={{ marginTop: "10px" }}>Learn More</a>
-        </>
+            <ReactMarkdown>{content}</ReactMarkdown>
+        
     );
 }
-
 
 export const ResearchPublications = () => {
     const [data, setData] = useState<any[]>([]);
@@ -21,7 +24,7 @@ export const ResearchPublications = () => {
                 if (!response.ok) throw new Error(response.statusText);
                 return response.json();
             })
-            .then(json => setData(Array.isArray(json) ? json : []))
+            .then(json => setData(Array.isArray(json) ? json.slice(0, 5) : []))
             .catch(error => {
                 console.error("Failed to fetch publications:", error);
                 setData([]);
@@ -95,6 +98,7 @@ export const ResearchPublications = () => {
         </>
     );
 }
+
 
 export const ResearchAreas = () => {
     return (

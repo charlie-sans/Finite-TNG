@@ -1,8 +1,38 @@
 import { useEffect, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
+import ReactMarkdown from 'react-markdown';
 import { ResearchAreas, ResearchHighlight, ResearchPublications, Research } from './Research';
 import PrismaticBurst from './Templates/PrismaticBurst';
 import TeamPage from './Team';
+
+const UpcomingEvents = () => {
+    const [events, setEvents] = useState<any[]>([]);
+
+    useEffect(() => {
+        fetch('/Content/events.json')
+            .then(res => res.json())
+            .then(async (list) => {
+                const detailedEvents = await Promise.all(list.map(async (e: any) => {
+                    const res = await fetch(`/Content/Markdown/${e.md}`);
+                    const text = await res.text();
+                    return { ...e, description: text };
+                }));
+                setEvents(detailedEvents);
+            });
+    }, []);
+
+    return (
+        <>
+            {events.map(e => (
+                <div key={e.id} style={{ marginBottom: 20 }}>
+                    <h3>{e.title} ({e.date})</h3>
+                    <ReactMarkdown>{e.description}</ReactMarkdown>
+                </div>
+            ))}
+        </>
+    );
+};
+
 
 export const MainPage = ({ CValue }: { CValue: string }) => {
     const [currentPage, setCurrentPage] = useState<"default" | "research" | "publications" | "Contact" | "team" | "partners">("default");
@@ -115,7 +145,7 @@ const RoutingSystem = ({ currentPage, setCurrentPage }: { currentPage: "default"
             {currentPage === "default" && <DefaultContent />}
             {currentPage === "publications" && <ResearchPublications />}
             {currentPage === "team" && <TeamPage/>}
-            {currentPage === "partners" && <div><h2>Our Partners</h2><p>We collaborate with leading institutions and organizations worldwide to drive research and development in cutting-edge technologies.</p></div>}
+            {currentPage === "partners" && <div><h2>Our Partners</h2><p>We currently do not have any partners right now, if you wish to become one. please go to the contacts page and submit a ticket on our discord server</p></div>}
         </>
     );
 }
@@ -176,16 +206,7 @@ export const MainContent = ({ currentPage, setCurrentPage }: { currentPage: "def
 
                 <div className="content-box">
                     <h2>Upcoming Events</h2>
-                    <p>We do not have any events at the moment.</p>
-                    {/* <h3>International Tech Symposium 2023</h3>
-                    <p>Our team will be presenting three papers at the upcoming International Tech Symposium in November. Join us for presentations on quantum computing applications and sustainable tech innovations.</p>
-
-                    <h3>Finite Open House</h3>
-                    <p>Tour our facilities and meet our researchers at our annual Open House event. Experience hands-on demonstrations of our latest projects and prototypes.</p>
-
-                    <div style={{ marginTop: "20px", textAlign: "center" }}>
-                        <a href="#" className="btn btn-primary">Register for Events</a>
-                    </div> */}
+                    <UpcomingEvents />
                 </div>
             </div>
 
