@@ -2,8 +2,7 @@
 import React from 'react';
 const TeamMembers = [
     { name: 'Charlie santana', role: 'CEO, Lead Developer, Owner of Finite', avatar: 'https://avatars.githubusercontent.com/u/118048881?v=4' },
-    { name: 'Intervinn', role: 'Lead Developer', avatar: 'https://avatars.githubusercontent.com/u/69168328?v=4' },
-    { name: 'H4RL', role: 'Software Developer', avatar: 'https://avatars.githubusercontent.com/u/98224660?v=4' },
+    { name: 'Indium', role: 'community administrator', avatar: 'https://cdn.discordapp.com/avatars/1216741595077148694/2ec183db678b5b4aeeab95e48b4749e7.webp' },
 ]
 
 // style jsx
@@ -45,7 +44,7 @@ const TeamPage = () => {
       <div className="team-members" style={styles.teamMembers}>
         {TeamMembers.map((member, index) => (
           <div key={index} className="team-member" style={styles.teamMember}>
-            <img src={member.avatar} alt={member.name} style={styles.avatar} />
+            <img src={member.avatar} alt={member.name} style={styles.avatar} width="100" height="100" loading="lazy" decoding="async" />
             <h2 style={styles.name}>{member.name}</h2>
             <p style={styles.role}>{member.role}</p>
           </div>

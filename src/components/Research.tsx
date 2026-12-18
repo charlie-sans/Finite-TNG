@@ -1,94 +1,56 @@
-import React, { useEffect, useState } from "react";
 import ReactMarkdown from 'react-markdown';
 
-export const ResearchHighlight = () => {
-    const [content, setContent] = useState("");
-    useEffect(() => {
-        fetch('/Content/Markdown/currentFocus.md')
-            .then(res => res.text())
-            .then(text => setContent(text));
-    }, []);
-    return (
-            <ReactMarkdown>{content}</ReactMarkdown>
-        
-    );
+export interface Publication {
+    title?: string;
+    authors?: string[] | string;
+    year?: string | number;
+    date?: string;
+    link?: string;
+    abstract?: string;
 }
 
-export const ResearchPublications = () => {
-    const [data, setData] = useState<any[]>([]);
-    const [loading, setLoading] = useState(true);
+export interface EventItem {
+    id: string;
+    title: string;
+    date: string;
+    description: string;
+}
 
-    useEffect(() => {
-        fetch('/Content/publications.json')
-            .then(response => {
-                if (!response.ok) throw new Error(response.statusText);
-                return response.json();
-            })
-            .then(json => setData(Array.isArray(json) ? json.slice(0, 5) : []))
-            .catch(error => {
-                console.error("Failed to fetch publications:", error);
-                setData([]);
-            })
-            .finally(() => setLoading(false));
-    }, []);
+export const ResearchHighlight = ({ markdown }: { markdown: string }) => {
+    return <ReactMarkdown>{markdown}</ReactMarkdown>;
+}
 
-    const containerStyle: React.CSSProperties = {
-        background: "#ffffff",
-        border: "1px solid #e5e7eb",
-        padding: 16,
-        borderRadius: 8,
-        boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
-        maxWidth: 760,
-    };
-
-    const listStyle: React.CSSProperties = { listStyle: "none", margin: 0, padding: 0 };
-    const itemStyle: React.CSSProperties = {
-        padding: "12px 8px",
-        borderBottom: "1px solid #f3f4f6",
-        display: "flex",
-        flexDirection: "column",
-    };
-    const titleStyle: React.CSSProperties = {
-        color: "#1f2937",
-        textDecoration: "none",
-        fontWeight: 600,
-        fontSize: 15,
-    };
-    const metaStyle: React.CSSProperties = { color: "#6b7280", fontSize: 12, marginTop: 6 };
-    const abstractStyle: React.CSSProperties = { color: "#374151", marginTop: 8, fontSize: 13 };
+export const ResearchPublications = ({ items, limit, heading = "Recent Publications" }: { items: Publication[]; limit?: number; heading?: string }) => {
+    const data = limit ? items.slice(0, limit) : items;
 
     return (
         <>
-            <div style={containerStyle}>
-                <h3 style={{ marginTop: 0 }}>Recent Publications</h3>
-
-                {loading ? (
-                    <p>Loading publications…</p>
-                ) : data.length === 0 ? (
+            <div className="box-title">{heading}</div>
+            <div className="box-body">
+                {data.length === 0 ? (
                     <p>No publications found.</p>
                 ) : (
-                    <ul style={listStyle}>
+                    <ul className="pub-list">
                         {data.map((element, idx) => {
                             const title = element.title || "Untitled";
-                            const authors =
-                                element.authors && (Array.isArray(element.authors)
-                                    ? element.authors.join(", ")
-                                    : element.authors);
+                            const authors = element.authors && (Array.isArray(element.authors)
+                                ? element.authors.join(", ")
+                                : element.authors);
                             const year = element.year || element.date || "";
                             return (
-                                <li key={idx} style={itemStyle}>
+                                <li key={idx} className="pub-item">
                                     <a
                                         href={element.link || "#"}
-                                        style={titleStyle}
+                                        className="pub-title"
                                         target={element.link ? "_blank" : undefined}
                                         rel={element.link ? "noopener noreferrer" : undefined}
                                     >
                                         {title}
                                     </a>
                                     {(authors || year) && (
-                                        <span style={metaStyle}>{[authors, year].filter(Boolean).join(" • ")}</span>
+                                        <span className="pub-meta">{[authors, year].filter(Boolean).join(" • ")}</span>
                                     )}
-                                    {element.abstract && <p style={abstractStyle}>{element.abstract}</p>}
+                                    {element.abstract && <p className="pub-abstract">{element.abstract}</p>}
                                 </li>
                             );
                         })}
@@ -103,8 +65,9 @@ export const ResearchPublications = () => {
 export const ResearchAreas = () => {
     return (
         <>
-        <h3>Research Areas</h3>
-                <ul>
+            <div className="box-title">Research Areas</div>
+            <div className="box-body">
+                <ul className="check-list">
                     <li>Programming languages</li>
                     <li>Advanced Materials</li>
                     <li>Artificial Intelligence</li>
@@ -112,19 +75,7 @@ export const ResearchAreas = () => {
                     <li>Computing platforms</li>
                     <li>Native Code Generators</li>
                 </ul>
+            </div>
         </>
     );
 }
-
-
-export const Research = () => {
-    return (
-        <div className="research-section">
-            <h2>Research at Finite</h2>
-            <input/>
-            <p>At Finite Research Group, we are dedicated to pushing the boundaries of technology and innovation. Our interdisciplinary team works on cutting-edge projects in computational sciences, advanced materials, and future technologies.</p>
-        </div>
-    );
-}
-
-export default Research;

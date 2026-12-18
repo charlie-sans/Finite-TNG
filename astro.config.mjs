@@ -1,22 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-import vue from '@astrojs/vue';
-
 import react from '@astrojs/react';
 
-import tailwindcss from '@tailwindcss/vite';
-
-import db from '@astrojs/db';
-import vercel from '@astrojs/vercel/serverless';
 // https://astro.build/config
 export default defineConfig({
-  integrations: [vue(), react()],
-  output: 'server',
+  integrations: [react()],
 
-  vite: {
-    plugins: [tailwindcss()]
-  },
-
-  adapter: vercel()
+  // The whole site is static HTML — there are no server routes left
+  // (admin now lives at admin.finite.ovh), so no adapter is needed.
+  output: 'static'
 });

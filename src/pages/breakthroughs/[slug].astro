@@ -1,0 +1,54 @@
+---
+import SiteFrame from '../../components/SiteFrame.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+    const entries = await getCollection('breakthroughs', ({ data }) => !data.draft);
+    return entries.map((entry) => ({
+        params: { slug: entry.id },
+        props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+const updated = data.updated.toISOString().slice(0, 10);
+---
+
+<SiteFrame
+    title={`${data.title} - Finite Research Group`}
+    description={data.summary}
+    breadcrumb={[
+        { label: 'Finite Research Group', href: '/' },
+        { label: 'Breakthroughs', href: '/breakthroughs' },
+        { label: data.title },
+    ]}
+>
+    <main class="detail-main">
+        <article class="box">
+            <div class="box-title">{data.title}</div>
+            <div class="box-body prose">
+                <p class="breakthrough-meta">
+                    {data.status} &middot; Updated {updated}
+                    {data.tags.length > 0 && <> &middot; {data.tags.join(', ')}</>}
+                </p>
+                <Content />
+                {data.references.length > 0 && (
+                    <>
+                        <h2>References &amp; artifacts</h2>
+                        <ul>
+                            {data.references.map((ref) => (
+                                <li>
+                                    <a href={ref.url} target={ref.url.startsWith('http') ? '_blank' : undefined} rel={ref.url.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                                        {ref.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </>
+                )}
+            </div>
+        </article>
+    </main>
+</SiteFrame>

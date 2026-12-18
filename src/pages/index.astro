@@ -1,47 +1,65 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
+
 import Layout from '../layouts/Layout.astro';
-import { MainContent, MainPage } from "../components/MainContent"
-import GlassSurface from '../components/Templates/GlassSurface';
-import LetterGlitch from '../components/Templates/LetterGlitch';
+import { MainPage } from "../components/MainContent"
 import "../assets/index.css"
+import { getCollection } from 'astro:content';
+
 const CValue = "2024-2026 © Finite Research Group";
-const optimised = false; // why do we have this?
+
+// Content is read from public/Content at build time (the same files the
+// admin CMS edits) and handed to the page as props, so the prerendered
+// HTML already contains it — no client-side fetch waterfall after load.
+function readContent(relPath: string): string {
+    try {
+        return fs.readFileSync(path.join(process.cwd(), relPath), 'utf8');
+    } catch {
+        return '';
+    }
+}
+
+function readJson(relPath: string): any {
+    try {
+        return JSON.parse(readContent(relPath));
+    } catch {
+        return [];
+    }
+}
+
+const publications = readJson('public/Content/publications.json');
+const eventList = readJson('public/Content/events.json');
+const events = (Array.isArray(eventList) ? eventList : []).map((e: any) => ({
+    ...e,
+    description: readContent(`public/Content/Markdown/${e.md}`),
+}));
+const currentFocus = readContent('public/Content/Markdown/currentFocus.md');
+
+// Latest non-draft breakthrough (by frontmatter "updated" date), if any.
+const breakthroughEntries = (await getCollection('breakthroughs', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime());
+const latestEntry = breakthroughEntries[0];
+const breakthrough = latestEntry ? {
+    slug: latestEntry.id,
+    title: latestEntry.data.title,
+    summary: latestEntry.data.summary,
+    status: latestEntry.data.status,
+    updated: latestEntry.data.updated.toISOString().slice(0, 10),
+    tags: latestEntry.data.tags,
+} : null;
 ---
 
-<style>
-    a {
-        text-decoration: none;
-        color: inherit;
-    }
-</style>
-
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Finite Research Group - R&D Division">
-    <meta name="author" content="Finite Research Group">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="keywords" content="Finite, Research, Group, R&D, Technology, Innovation, Science, Development">
-    <meta name="robots" content="index, follow">
-    <title>Finite Research Group - R&D Division</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap">
-</head>
-
-<body style="margin:0; padding:0; min-height:100vh; position:relative; overflow-x:hidden;">
-    
-    <div class="bg-glitch-container">
-        <!-- <LetterGlitch className="bg-glitch-effect" client:load /> -->
-    </div>
-    
-    {!optimised && (
-        <GlassSurface client:only="react" className="bg-glass-panel glass-surface--center" borderRadius={0} height={1520} width={1200} blur={0} opacity={0.15}>
-            <MainPage client:only="react" CValue={CValue} />    
-        </GlassSurface>
-    )}
-    
-    {optimised && (
-        <MainPage client:only="react" CValue={CValue} />
-    )}
-</body>
-</html>
+<Layout
+    title="Finite Research Group - R&D Division"
+    description="Finite Research Group - R&D Division"
+>
+    <MainPage
+        client:load
+        CValue={CValue}
+        publications={publications}
+        currentFocus={currentFocus}
+        events={events}
+        breakthrough={breakthrough}
+    />
+</Layout>

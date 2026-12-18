@@ -1,0 +1,43 @@
+---
+import SiteFrame from '../../components/SiteFrame.astro';
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('breakthroughs', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime());
+---
+
+<SiteFrame
+    title="Breakthroughs - Finite Research Group"
+    description="Detailed, living writeups of Finite Research Group's current research."
+    breadcrumb={[
+        { label: 'Finite Research Group', href: '/' },
+        { label: 'Breakthroughs' },
+    ]}
+>
+    <main class="detail-main">
+        {entries.length === 0 ? (
+            <section class="box">
+                <div class="box-title">Breakthroughs</div>
+                <div class="box-body">
+                    <p>Nothing here yet — check back later and we might have something!</p>
+                </div>
+            </section>
+        ) : (
+            entries.map((entry) => (
+                <section class="box">
+                    <div class="box-title">
+                        <a href={`/breakthroughs/${entry.id}`}>{entry.data.title}</a>
+                    </div>
+                    <div class="box-body">
+                        <p class="breakthrough-meta">
+                            {entry.data.status} &middot; Updated {entry.data.updated.toISOString().slice(0, 10)}
+                            {entry.data.tags.length > 0 && <> &middot; {entry.data.tags.join(', ')}</>}
+                        </p>
+                        <p>{entry.data.summary}</p>
+                        <p><a class="btn" href={`/breakthroughs/${entry.id}`}>Read the full research</a></p>
+                    </div>
+                </section>
+            ))
+        )}
+    </main>
+</SiteFrame>
