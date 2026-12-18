@@ -6,4 +6,4 @@ At Finite Research Group, we are exploring **Object Oriented Intermediate Repres
 - **Language Agnostic:** Support for C#, Rust, and more.
 - **Performance:** Native-level execution speeds.
 
-Learn more at our [GitHub](https://github.com/Finite-TNG).
+Learn more at our [GitHub](https://github.com/fy-nite/).

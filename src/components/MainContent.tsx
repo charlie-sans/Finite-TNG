@@ -59,7 +59,7 @@ export const MainPage = ({ CValue, publications, currentFocus, events, breakthro
                         <span className="utility-sep">|</span>
                         <a href="https://discord.gg/mVy6m6x2dU">Community</a>
                         <span className="utility-sep">|</span>
-                    <a className="utility-login" href="https://fynite.boards.net/">Forums</a>
+                        <a className="utility-login" href="https://fynite.boards.net/">Forums</a>
                     </span>
                     <a className="utility-login" href="https://admin.finite.ovh">Login</a>
                 </div>
@@ -100,7 +100,7 @@ export const MainPage = ({ CValue, publications, currentFocus, events, breakthro
                     <li role="none">
                         <button role="menuitem" className={`nav-item ${currentPage === "Contact" ? 'active' : ''}`} onClick={() => { window.location.href = "https://discord.gg/mVy6m6x2dU" }}>Contact</button>
                     </li>
-                    
+
                 </ul>
             </nav>
 
