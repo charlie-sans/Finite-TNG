@@ -1,9 +1,6 @@
 # Current Focus
 
-At Finite Research Group, we are exploring **Object Oriented Intermediate Representation (IR)** runtime systems. This project aims to unify multiple programming languages into a single, performant execution model.
-
-- **Unified IR:** Write once, run everywhere.
-- **Language Agnostic:** Support for C#, Rust, and more.
-- **Performance:** Native-level execution speeds.
+At Finite Research Group, we are exploring **Self modifying Game engines** designed to show off the expresiveness for game creation and more.
 
 Learn more at our [GitHub](https://github.com/fy-nite/).
+or check out the page for our game we are [building](breakthroughs/ecovr)
